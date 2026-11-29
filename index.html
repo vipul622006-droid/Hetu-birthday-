@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Hetvi 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#3a0a16;--deep:#1d0509;--gold:#e8c27a;--ivory:#fff4e6;--blush:#f4b6c2}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;color:var(--ivory);font-family:'Cormorant Garamond',serif}
+#app{position:relative;width:100%;max-width:430px;height:100dvh;margin:0 auto;overflow:hidden;
+ background:radial-gradient(120% 80% at 50% 0%,#5a1424 0%,var(--wine) 45%,var(--deep) 100%)}
+.petal{position:absolute;top:-30px;font-size:16px;opacity:.5;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.page{position:absolute;inset:0;padding:calc(env(safe-area-inset-top,0px) + 22px) 22px 110px;overflow-y:auto;
+ opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .5s,transform .5s,visibility .5s}
+.page.active{opacity:1;visibility:visible;transform:none}
+.page.back{transform:translateX(-30px)}
+h1{font-size:2.3rem;line-height:1.1;color:var(--gold);font-weight:700;text-align:center;margin-bottom:6px}
+h2{font-size:1.7rem;color:var(--gold);text-align:center;margin-bottom:14px;font-style:italic}
+.sub{text-align:center;color:var(--blush);font-family:'Caveat',cursive;font-size:1.4rem;margin-bottom:16px}
+.row{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(232,194,122,.3);font-size:1.18rem;line-height:1.25;
+ opacity:0;transform:translateY(10px)}
+.active .row{animation:in .5s forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.row b{color:var(--gold);min-width:42%;max-width:42%;font-weight:700}
+.row span{flex:1}
+.names p{font-family:'Caveat',cursive;font-size:1.75rem;text-align:center;color:var(--ivory);padding:3px 0;opacity:0}
+.active .names p{animation:in .5s forwards}
+.names p.last{color:var(--gold);font-size:2rem;margin-top:12px}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px}
+.gal::-webkit-scrollbar{display:none}
+.pol{flex:0 0 78%;scroll-snap-align:center;background:var(--ivory);padding:10px 10px 14px;border-radius:6px;color:#3a0a16;
+ box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.pol:nth-child(odd){transform:rotate(-1.5deg)}.pol:nth-child(even){transform:rotate(1.5deg)}
+.pol img{width:100%;height:56dvh;object-fit:cover;border-radius:3px;display:block}
+.pol p{font-family:'Caveat',cursive;font-size:1.4rem;text-align:center;margin-top:8px}
+.hint{text-align:center;font-size:1rem;color:var(--blush);margin-top:4px}
+.poem{font-size:1.5rem;line-height:1.7;text-align:center;font-style:italic;padding:10px 4px}
+.poem p{margin-bottom:18px}
+.letter{font-family:'Caveat',cursive;font-size:1.65rem;line-height:1.45;background:rgba(255,244,230,.07);
+ border:1px solid rgba(232,194,122,.35);border-radius:14px;padding:18px}
+.letter p{margin-bottom:12px}
+.sign{text-align:right;color:var(--gold)}
+.vaade li{list-style:none;font-size:1.35rem;padding:12px 8px;border-bottom:1px dashed rgba(232,194,122,.3);line-height:1.3}
+.vaade li:before{content:"♥ ";color:var(--blush)}
+.cake{text-align:center;font-size:6rem;margin:14px 0 4px;cursor:pointer}
+.flame{display:inline-block;transition:opacity .4s}
+.btn2{display:block;margin:12px auto;background:none;border:1.5px solid var(--gold);color:var(--gold);
+ padding:10px 22px;border-radius:30px;font:700 1.15rem 'Cormorant Garamond',serif}
+#msg{opacity:0;transition:opacity 1s;text-align:center;font-family:'Caveat',cursive;font-size:1.6rem;margin-top:14px}
+#msg.show{opacity:1}
+canvas{position:absolute;inset:0;pointer-events:none;z-index:6}
+.nav{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:14px 20px calc(env(safe-area-inset-bottom,0px) + 16px);
+ background:linear-gradient(transparent,var(--deep) 45%);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nav button{border:0;border-radius:30px;padding:13px 24px;font:700 1.15rem 'Cormorant Garamond',serif;cursor:pointer}
+#next{background:var(--gold);color:var(--wine)}
+#prev{background:rgba(255,244,230,.12);color:var(--ivory)}
+#prev:disabled,#next:disabled{opacity:.3}
+.dots{font-size:1rem;color:var(--blush)}
+#music{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:7;background:rgba(0,0,0,.35);
+ border:0;color:#fff;width:36px;height:36px;border-radius:50%;font-size:1rem}
+button:focus-visible{outline:2px solid var(--blush);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.petal{display:none}.page,.row,.names p{transition:none;animation:none!important;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <button id="music" aria-label="music">🎵</button>
+  <audio id="aud" src="music.mp3" loop></audio>
+  <canvas id="cv"></canvas>
+
+  <!-- PAGE 1 -->
+  <section class="page" id="p1">
+    <h1>Happy Birthday<br>Hetvi 🎂</h1>
+    <div class="sub">Tara vishe, mara dil ni vaato</div>
+    <div id="f1"></div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page" id="p2">
+    <h2>Hamari kahani</h2>
+    <div id="f2"></div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="page" id="p3">
+    <h2>Tu meri...</h2>
+    <div class="names" id="f3"></div>
+  </section>
+
+  <!-- PAGE 4 : MEMORIES -->
+  <section class="page" id="p4">
+    <h2>Hamari yaadein 📸</h2>
+    <div class="gal" id="gal"></div>
+    <div class="hint">← photos ko slide karo →</div>
+  </section>
+
+  <!-- PAGE 5 -->
+  <section class="page" id="p5">
+    <h2>Pehli Shayari</h2>
+    <div class="poem">
+      <p>Tu mile to lagta hai<br>din bhi thoda sa meherbaan hai,<br>tu na ho to hasi bhi<br>adhuri si dastaan hai.</p>
+      <p>Bheed me bhi mujhe<br>bas tera hi chehra dikhta hai,<br>mera har ek sukoon<br>tere naam se hi likha hai.</p>
+      <p>Hetu, tu meri duniya ka<br>sabse khoobsurat hissa hai. 💕</p>
+    </div>
+  </section>
+
+  <!-- PAGE 6 -->
+  <section class="page" id="p6">
+    <h2>Dusri Shayari</h2>
+    <div class="poem">
+      <p>23 April ki wo subah,<br>mandir ki wo pehli mulaqat,<br>aankhon ne kuch kaha tha,<br>dil ne maan li wo baat.</p>
+      <p>Tab se har din tere naam,<br>har dua me tera zikr hai,<br>tu saath hai to ye zindagi<br>kisi jannat se kam nahi.</p>
+      <p>Saalgirah mubarak, meri jaan. ✨</p>
+    </div>
+  </section>
+
+  <!-- PAGE 7 -->
+  <section class="page" id="p7">
+    <h2>Love Letter 💌</h2>
+    <div class="letter">
+      <p>Meri pyari Hetu,</p>
+      <p>Aaj tera din hai, par sach kahu to tu mili ye mara mate sauthi moto gift che. Pehli vaar 09/07/2025 e tara sathe vaat thai, ane tyarthi mara dil ma tu j tu che.</p>
+      <p>Tu mane samje che, mari care kare che, ane mara bina bolya j mara mann ni vaat jaani le che. Aavu koi bijo nathi.</p>
+    </div>
+  </section>
+
+  <!-- PAGE 8 -->
+  <section class="page" id="p8">
+    <h2>Love Letter 💌</h2>
+    <div class="letter">
+      <p>Mara sapna ma tu che, alag ghar che, tu ane hu, ane tari hasi. Tane sab kuch dena chahta hu, Thar ma lamba drive, Bullet par tara sathe ghumvanu, ane pani puri ni lari par tari sathe ubha rehvanu.</p>
+      <p>Tu bas hamesha aise hi hasti reh, baki badhu hu sambhali lais.</p>
+      <p class="sign">Hamesha tera,<br>Vipul ❤️</p>
+    </div>
+  </section>
+
+  <!-- PAGE 9 -->
+  <section class="page" id="p9">
+    <h2>Mara vaade 🤝</h2>
+    <ul class="vaade">
+      <li>Tari hasi kabhi fiki nahi padva dau.</li>
+      <li>Tane samjvani koshish hamesha karish.</li>
+      <li>Jyare pan jarur padshe, tari sathe ubho rahish.</li>
+      <li>Tara sapna (alag ghar, job, farvanu) sathe puru karishu.</li>
+      <li>Tane roj feel karavish ke tu mari jannat che.</li>
+    </ul>
+  </section>
+
+  <!-- PAGE 10 -->
+  <section class="page" id="p10">
+    <h2>Surprise! 🎉</h2>
+    <div class="cake" id="cake"><span class="flame" id="flame">🕯️</span><br>🎂</div>
+    <button class="btn2" id="blow">Fook maro 🌬️</button>
+    <div id="msg">Happy Birthday, Hetvi! 💖<br>Aa 22 mu varas tara mate<br>khushiyo thi bharelu hoy.<br>I Really Love You, Meri Jaanu. Ummmmmahhh 😘</div>
+  </section>
+
+  <div class="nav">
+    <button id="prev">Back</button>
+    <span class="dots" id="dots"></span>
+    <button id="next">Next 💕</button>
+  </div>
+</div>
+
+<script>
+/* ---------- DATA (yaha edit kar sakte ho) ---------- */
+const f1=[["Name","Hetvi"],["Nickname","Hetu, Heti"],["Birthday","01/12/2004"],["Age","22"],
+["First vaar vaat","09/07/2025"],["First vaar call","15/07/2025 | Time - 10:12"],["First msg kiska","aapne kiya"],
+["First i love you","aapne kaha"],["Favorite inshan","Vipul (Me 😁)"],["Favorite color","Black, white"],
+["Favorite chocolate","Dairy Milk"],["Favorite baraf","chocolate vali"]];
+const f2=[["Favorite khavanu","pani puri"],["Dream","alag ghar, must job, farvanu"],["Vadhare khavu pasand","bahar nu chatpatu"],
+["Sabse jyada pasand","Kapde"],["Favorite bike","Bullet"],["Favorite car","Thar"],["First vaar malya jagya","mandir"],
+["First vaar malya","23/04/2026"],["First vaar ek bija ne joya","23/04/2026 10:05 bus stand"],
+["First vaar hath tarch","23/04/2026 Mandir"],["First hug","23/04/2026 | 11:20 mandir"],
+["First normal kiss","27/06/2026 amalsad"],["First hard kiss","15/08/2026 bhutsad"],["Sabse favorite kiss","kapal par"],
+["Mujme sabse jyada pasand","samju, care karu vo"],["Hu kau ae","baby, bachhi, hetu, janu, janudi, gudiya, kachudi, princess, pari"],
+["First gandi vaat","me kari"]];
+const f3=["Meri pyari kachu","Mera bachha","Meri princess","Meri cutie","Meri kachudi","Meri jaan","Meri life partner","Meri jannat",
+"My sweetheart","My love bite","My best biwi","Mera bachha","Mere dil ka tukda","Meri mummy ki beti","Meri heartbeat","Meri janeman",
+"Mere bachho ki mummy","Mera sukoon","Meri darling","My world","My baby","I Really Love You Meri Jaanu Ummmmmahhhhhh"];
+const photos=[["p1","Meri princess 👑"],["p2","Tu aur main"],["p3","Teri baahon ka sukoon"],["p4","Meri jaan"],
+["p5","Saath me, hamesha"],["p6","Tera sar mere kandhe par"],["p7","Kapal par pyaar"],["p8","Meri duniya"]];
+
+/* ---------- BUILD ---------- */
+const rows=(a,el)=>{el.innerHTML=a.map((r,i)=>`<div class="row" style="animation-delay:${i*.12}s"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')};
+rows(f1,document.getElementById('f1'));rows(f2,document.getElementById('f2'));
+document.getElementById('f3').innerHTML=f3.map((t,i)=>`<p class="${i==f3.length-1?'last':''}" style="animation-delay:${i*.1}s">${t}</p>`).join('');
+document.getElementById('gal').innerHTML=photos.map(p=>`<div class="pol"><img src="photos/${p[0]}.jpg" alt="" loading="lazy"><p>${p[1]}</p></div>`).join('');
+for(let i=0;i<14;i++){const s=document.createElement('span');s.className='petal';s.textContent=['🌸','💗','✨'][i%3];
+ s.style.left=Math.random()*100+'%';s.style.animationDuration=(9+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*12)+'s';
+ document.getElementById('app').appendChild(s)}
+
+/* ---------- NAVIGATION ---------- */
+const pages=[...document.querySelectorAll('.page')];let cur=0;
+const prev=document.getElementById('prev'),next=document.getElementById('next'),dots=document.getElementById('dots');
+function go(n){
+  if(n<0||n>=pages.length)return;
+  pages.forEach((p,i)=>{p.classList.remove('active');p.classList.toggle('back',i<n)});
+  const pg=pages[n];pg.scrollTop=0;
+  void pg.offsetWidth;pg.classList.add('active');cur=n;
+  prev.disabled=n==0;next.disabled=n==pages.length-1;
+  dots.textContent=(n+1)+' / '+pages.length;
+  if(n==pages.length-1)setTimeout(confetti,500);
+}
+next.onclick=()=>go(cur+1);prev.onclick=()=>go(cur-1);
+let sx=0;const app=document.getElementById('app');
+app.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+app.addEventListener('touchend',e=>{if(e.target.closest('.gal'))return;const d=e.changedTouches[0].clientX-sx;
+ if(Math.abs(d)>70)go(cur+(d<0?1:-1))},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+
+/* ---------- MUSIC (optional: music.mp3 repo me daal do) ---------- */
+const aud=document.getElementById('aud'),mb=document.getElementById('music');
+mb.onclick=()=>{if(aud.paused){aud.play().catch(()=>{});mb.textContent='🔊'}else{aud.pause();mb.textContent='🎵'}};
+
+/* ---------- CAKE + CONFETTI ---------- */
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');let parts=[],run=false;
+function size(){cv.width=app.clientWidth;cv.height=app.clientHeight}size();addEventListener('resize',size);
+function confetti(){
+  const c=['#e8c27a','#f4b6c2','#fff4e6','#ff6b8a'];
+  for(let i=0;i<140;i++)parts.push({x:cv.width/2,y:cv.height*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-2,
+   s:4+Math.random()*5,c:c[i%4],r:Math.random()*6});
+  if(!run){run=true;tick()}
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{p.vy+=.25;p.x+=p.vx;p.y+=p.vy;p.r+=.2;cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore()});
+  parts=parts.filter(p=>p.y<cv.height+20);
+  if(parts.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,cv.width,cv.height)}
+}
+document.getElementById('blow').onclick=()=>{
+  document.getElementById('flame').style.opacity=0;
+  document.getElementById('msg').classList.add('show');confetti();setTimeout(confetti,600);
+};
+document.getElementById('cake').onclick=confetti;
+
+go(0);
+</script>
+</body>
+</html>
